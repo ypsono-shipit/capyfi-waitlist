@@ -71,10 +71,12 @@ input:focus {
   box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.6), 0 0 20px rgba(59, 130, 246, 0.15);
 }
 
-/* Submit button */
+/* Primary button (small — form) */
 .btn-primary {
   background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
 }
 .btn-primary:hover {
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
@@ -83,6 +85,35 @@ input:focus {
 }
 .btn-primary:active {
   transform: translateY(0);
+}
+
+/* Large launch CTA button */
+.btn-primary-lg {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+}
+.btn-primary-lg:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 0 60px rgba(59, 130, 246, 0.55);
+  transform: translateY(-2px);
+}
+.btn-primary-lg:active {
+  transform: translateY(0);
+}
+
+/* Navbar launch button */
+.btn-launch {
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  transition: all 0.2s;
+}
+.btn-launch:hover {
+  background: rgba(37, 99, 235, 0.25);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.25);
 }
 
 @keyframes fadeInUp {
