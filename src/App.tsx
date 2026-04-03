@@ -37,7 +37,7 @@ export default function App() {
   const [wallet, setWallet] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError]   = useState('');
-  const [count, setCount]   = useState(() => 342 + getCount()); // seed + real
+  const [count, setCount]   = useState(() => 342 + getCount());
   const emailRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { emailRef.current?.focus(); }, []);
@@ -88,12 +88,12 @@ export default function App() {
           <span className="text-white font-bold text-lg tracking-tight">capyfi</span>
         </div>
         <a
-          href="https://capyfi.xyz"
+          href="https://app.capyfi.xyz/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-blue-400/70 hover:text-blue-400 transition-colors font-medium tracking-wide border border-blue-500/20 px-3 py-1.5 rounded-full hover:border-blue-500/40"
+          className="btn-launch text-white text-xs font-semibold px-4 py-2 rounded-full tracking-wide"
         >
-          capyfi.xyz
+          Launch App →
         </a>
       </nav>
 
@@ -103,7 +103,7 @@ export default function App() {
         {/* Badge */}
         <div className="fade-in-up delay-100 inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-medium px-4 py-1.5 rounded-full mb-8 tracking-wide">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-          Perpetual DEX &nbsp;·&nbsp; Early Access
+          Perpetual DEX &nbsp;·&nbsp; Now Live
         </div>
 
         {/* Headline */}
@@ -115,63 +115,88 @@ export default function App() {
         {/* Subline */}
         <p className="fade-in-up delay-300 text-gray-400 text-base md:text-lg max-w-md mb-10 leading-relaxed">
           The fastest on-chain perpetual DEX. Deep liquidity, low fees, and no KYC.
-          Join the waitlist for early access.
         </p>
 
-        {/* Form */}
-        {!submitted ? (
-          <form
-            onSubmit={handleSubmit}
-            className="fade-in-up delay-400 w-full max-w-md flex flex-col gap-3"
+        {/* Launch CTA */}
+        <div className="fade-in-up delay-400 flex flex-col items-center gap-4 mb-12">
+          <a
+            href="https://app.capyfi.xyz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary-lg text-white font-bold text-base py-4 px-10 rounded-2xl tracking-wide"
           >
-            <div className="flex flex-col gap-3 bg-white/[0.04] border border-white/10 rounded-2xl p-3 backdrop-blur-sm">
-              <input
-                ref={emailRef}
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="Your email address"
-                className="w-full bg-transparent text-white placeholder-gray-500 text-sm px-3 py-2.5 rounded-xl border border-white/10 focus:border-blue-500/60 transition-colors"
-              />
-              <input
-                type="text"
-                value={wallet}
-                onChange={e => setWallet(e.target.value)}
-                placeholder="Your wallet address (optional)"
-                className="w-full bg-transparent text-white placeholder-gray-500 text-sm px-3 py-2.5 rounded-xl border border-white/10 focus:border-blue-500/60 transition-colors font-mono text-xs"
-              />
-              <button
-                type="submit"
-                className="btn-primary w-full text-white font-semibold text-sm py-3 px-6 rounded-xl"
-              >
-                Join the Waitlist →
-              </button>
-            </div>
-            {error && (
-              <p className="text-red-400 text-xs text-center">{error}</p>
-            )}
-          </form>
-        ) : (
-          <div className="fade-in-up delay-100 flex flex-col items-center gap-3">
-            <div className="w-14 h-14 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-2xl mb-1">
-              🎉
-            </div>
-            <p className="text-white font-bold text-xl">You're on the list!</p>
-            <p className="text-gray-400 text-sm max-w-xs text-center">
-              We'll reach out as soon as CapyFi launches. Tell your frens.
-            </p>
-          </div>
-        )}
+            Launch App →
+          </a>
+          <p className="text-gray-600 text-xs">{count.toLocaleString()} traders already in</p>
+        </div>
 
-        {/* Counter */}
-        <div className="fade-in-up delay-500 mt-8 text-gray-600 text-xs">
-          <span className="text-blue-400 font-semibold">{count.toLocaleString()}</span> traders already on the waitlist
+        {/* Divider */}
+        <div className="fade-in-up delay-500 flex items-center gap-4 w-full max-w-md mb-8">
+          <div className="flex-1 h-px bg-white/8" />
+          <span className="text-gray-600 text-xs tracking-widest">SURPRISE GIFT</span>
+          <div className="flex-1 h-px bg-white/8" />
+        </div>
+
+        {/* Gift form */}
+        <div className="fade-in-up delay-500 w-full max-w-md">
+          <p className="text-gray-500 text-xs mb-4 leading-relaxed">
+            Drop your email and wallet — early users may receive a surprise. No spam, ever.
+          </p>
+
+          {!submitted ? (
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 bg-white/[0.04] border border-white/10 rounded-2xl p-3 backdrop-blur-sm">
+                <input
+                  ref={emailRef}
+                  type="email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  placeholder="Your email address"
+                  className="w-full bg-transparent text-white placeholder-gray-500 text-sm px-3 py-2.5 rounded-xl border border-white/10 focus:border-blue-500/60 transition-colors"
+                />
+                <input
+                  type="text"
+                  value={wallet}
+                  onChange={e => setWallet(e.target.value)}
+                  placeholder="Your wallet address (optional)"
+                  className="w-full bg-transparent text-white placeholder-gray-500 text-sm px-3 py-2.5 rounded-xl border border-white/10 focus:border-blue-500/60 transition-colors font-mono text-xs"
+                />
+                <button
+                  type="submit"
+                  className="btn-primary w-full text-white font-semibold text-sm py-3 px-6 rounded-xl"
+                >
+                  Register for Surprise →
+                </button>
+              </div>
+              {error && (
+                <p className="text-red-400 text-xs text-center">{error}</p>
+              )}
+            </form>
+          ) : (
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-14 h-14 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-2xl mb-1">
+                🎉
+              </div>
+              <p className="text-white font-bold text-xl">You're registered!</p>
+              <p className="text-gray-400 text-sm max-w-xs text-center">
+                Stay tuned — something special is coming your way.
+              </p>
+              <a
+                href="https://app.capyfi.xyz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 btn-primary text-white font-semibold text-sm py-3 px-6 rounded-xl inline-block"
+              >
+                Launch App →
+              </a>
+            </div>
+          )}
         </div>
       </main>
 
       {/* ── Footer ── */}
       <footer className="relative z-10 text-center py-5 text-gray-700 text-xs tracking-widest font-medium">
-        CAPYFI &nbsp;·&nbsp; PERPETUAL DEX &nbsp;·&nbsp; COMING SOON
+        CAPYFI &nbsp;·&nbsp; PERPETUAL DEX
       </footer>
     </div>
   );
